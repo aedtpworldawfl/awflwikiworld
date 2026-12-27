@@ -5,61 +5,88 @@
 | title | Cayla AI |
 | image | ![](https://aedtpworld.com/icons/caylaai.png) |
 | caption | The Cayla AI logo |
-| screenshot | ![](https://raw.githubusercontent.com/aedtpworldawfl/images/main/Cayla_AI1.jpg) |
-| screenshot | ![](https://raw.githubusercontent.com/aedtpworldawfl/images/main/Cayla_AI2.jpg) |
-| screenshot | ![](https://raw.githubusercontent.com/aedtpworldawfl/images/main/Cayla_AI3.jpg) |
 | Type | Educational AI chat assistant |
 | Developer | [AEDTP WORLD](https://aedtpworld.com/wikiworld/index.php/AEDTP_WORLD) |
-| Founding Date | 2nd December, 2026 (Wednesday) |
+| Founding date | 2 December 2026 (Wednesday) |
 | Written in | PHP and JavaScript |
 | Platform | Web, installable as an app (PWA) |
-| Storage | JSON, with optional MySQL database |
-| Availability | 24/7 |
-| Website | [aedtpworld.com/ai/cayla](https://aedtpworld.com/ai/cayla) |
-| API | [ai.php](https://aedtpworld.com/ai/cayla/ai.php) |
-| Access | Free, no login for chat and API |
+| Storage | JSON files, with an optional MySQL database |
+| Availability | Online, at any hour |
+| Website | [https://aedtpworld.com/ai/cayla\|aedtpworld.com/ai/cayla] |
+| API | [https://aedtpworld.com/ai/cayla/ai.php\|ai.php] |
+| Access | Free. No login for the chat or the API |
 
 
 
-**Cayla AI** is a chat assistant made by [AEDTP WORLD](https://aedtpworld.com/wikiworld/index.php/AEDTP_WORLD). It is described as an educational AI for learners, professionals and creators, with personalized learning, research help and 24/7 support.[^1] Cayla can make mistakes, so answers should be checked.
+**Cayla AI** is a chat assistant made by [AEDTP WORLD](https://aedtpworld.com/wikiworld/index.php/AEDTP_WORLD). It is described as an educational AI for learners, professionals and creators, with personalized learning, research help and 24/7 support.[^1] Cayla answers from what an administrator has taught her and from sources she reads at the time of the chat. ==Cayla can make mistakes, so check important answers.==
+
+
+
+![Cayla AI, view 1](https://raw.githubusercontent.com/aedtpworldawfl/images/main/Cayla_AI1.jpg)  
+*Cayla AI, view 1*
+
+![Cayla AI, view 2](https://raw.githubusercontent.com/aedtpworldawfl/images/main/Cayla_AI2.jpg)  
+*Cayla AI, view 2*
+
+![Cayla AI, view 3](https://raw.githubusercontent.com/aedtpworldawfl/images/main/Cayla_AI3.jpg)  
+*Cayla AI, view 3*
+
+
 
 ## Overview
 
-Cayla answers short text messages in a chat page. She does not remember earlier messages: each message is answered on its own, so a command and its data must be sent in one message.[^2] Chat history is kept only in the user's own browser, and the server never sees old messages.[^2]
+Cayla answers short text messages in a chat page. She is *self-hosted* and written in PHP and JavaScript. No outside AI service is needed: she answers from question-and-answer pairs that an administrator teaches her, from a knowledge base and ranked links that she reads live, and from the Brainx memory site.[^2]
 
-She is *self-hosted*: she answers from question-and-answer pairs that an administrator teaches her, and from the administrator's own links, which she reads live. She can also ask the Brainx memory site. No outside AI service is needed.
+Chat history is kept in the user's own browser. With each message, the browser sends recent messages so that Cayla can use them for that answer. Users cannot teach Cayla.
 
-## Key features
+## How to use Cayla
 
-* Advanced natural language understanding
-* Personalized learning and recommendations
-* Research and academic assistance
-* Creative writing and idea generation
-* Business strategy and productivity support
-* Language learning and fluency development
-* 24/7 availability
-* User-friendly and educational interface
+1. Open the [chat page](https://aedtpworld.com/ai/cayla).
+2. Type your name. It is saved in your browser.
+3. Type a message, or tap the microphone and speak.
+4. Press `Enter` or the send button.
+5. Tap your picture at the top to open Settings.
+
+## Features
+
+* **Chat:** a simple chat page with Day and Night themes and custom colours.
+* **Voice:** speak your message, and hear Cayla read many of her answers.
+* **Personality:** choose the voice Cayla uses, from those the administrator has created. Neutral is the default.
+* **Memory facts:** save facts about yourself in Settings, then press *Save*.
+* **Export and Import:** keep a backup of your chat or move it to another device.
+* **Calculator:** messages that begin with `solve`, `calculate` or `evaluate` are worked out.
+* **Thinking tasks:** repeating words, counting letters, finding the odd one out, number patterns and reversing text.
+* **Dictionary card:** `define`, `meaning of` and `what does ... mean` show the meaning of one word.
+* **Wikipedia summaries:** ask for a topic *on Wikipedia* or on *Simple Wikipedia*.
+* **Developer Mode:** make a simple web page from plain words.
+* **Install as an app:** add Cayla to a phone or computer.
+* **Profile:** a public page about Cayla with images, links, a Follow button and a Share button.
+* **Training:** administrators teach questions and answers and manage links behind a login.
+* **Library:** a page where people can see the links, for display only. Cayla does not read the Library.
+* **Submit a link:** visitors can send a link to a waiting room for review.
 
 ## How Cayla answers
 
 Cayla follows the same steps in the chat page and in the API:[^2]
 
 1. The message is trimmed and trailing question marks are removed, so *hello* and *hello?* are the same.
-2. Safety: a message that tries to teach Cayla (for example *remember that...* or *from now on...*) is refused. Users can never teach her.
-3. Think: copy, count, odd-one-out, pattern and reverse questions are worked out by Cayla herself and are never searched.
-4. Maths: messages that start with *solve*, *calculate* or *evaluate* are calculated. For example, *solve 2+2* gives 4.
-5. Do you know: a question such as *Do you know Meta AI?* is checked in the memory (see Memory below) and answered Yes or No.
-6. Training: an exact match in the taught question and answer list is returned first.
-7. Memory: if the question matches a left-side pattern in *qatag.json*, it is sent to the memory site.
-8. Live knowledge: if there is no answer yet, Cayla reads the knowledge base live. If it has no answer, she reads the ranked links (rank 1, 2 and 3).
-9. Closest training match: used if the live read finds nothing.
-10. Fallback: if there is still no answer, Cayla says she has not learned it yet.[^2]
+2. Safety: a message that tries to teach Cayla (for example *remember that...* or *from now on...*) is refused.
+3. Think: copy, count, odd-one-out, pattern and reverse questions are worked out by Cayla herself.
+4. Developer Mode: a request to build a simple web page is handled here.
+5. Maths: messages that start with *solve*, *calculate* or *evaluate* are calculated. For example, *solve 2+2* gives 4.
+6. Do you know: a question such as *Do you know Meta AI?* is checked in the memory and answered Yes or No.
+7. Training: an exact match in the taught list is used, including other wording she has been told means the same.
+8. Memory: if the question matches a pattern in `qatag.json`, it is sent to the memory site.
+9. Understanding: a question with the same meaning in different words gets the trained answer.
+10. Live knowledge: Cayla reads the knowledge base, then the links ranked 1, 2 and 3.
+11. Closest training match: used if the live read finds nothing.
+12. Fallback: if there is still no answer, Cayla says she has not learned it yet.[^2]
 
 ### Memory
 
-Cayla can ask a separate memory site, called Brainx, for answers. The address is set in one line of the configuration file, $MEMORY, and Cayla adds memory.php?q= and the plain question to it, with no encoding. For example, *ice cream* is sent as $MEMORY/memory.php?q=ice cream.[^2]
+Cayla can ask a separate memory site, called Brainx, for answers. The address is set in one line of the configuration file, `$MEMORY`, and Cayla adds `memory.php?q=` and the plain question to it, with no encoding. For example, *ice cream* is sent as `$MEMORY/memory.php?q=ice cream`.[^2]
 
-Cayla knows which questions Brainx can answer from storage/qatag.json. This file holds only the **left side** patterns, such as *what is $word*, *define $word* and *tell me about $word*. The full left and right list stays on the Brainx side, in its own data/qatags.json.
+Cayla knows which questions Brainx can answer from `storage/qatag.json`. This file holds only the **left side** patterns, such as *what is $word*, *define $word* and *tell me about $word*. The full left and right list stays on the Brainx side, in its own `data/qatags.json`.
 
 
 
@@ -90,17 +117,25 @@ Cayla does not crawl websites and does not store what she reads. At the moment o
 
 Cayla shows only the final answer. If a link or the knowledge base returns a web page, a security check page, raw JSON or a script instead of an answer, Cayla does not show it. She uses only the answer text, or says "Sorry, try again".[^2]
 
-## Features
+## Memory and chat history
 
-* **Chat**: simple chat page with Day and Night themes.
-* **Voice typing**: speech is turned into text and sent like a typed message.
-* **Personality**: the user chooses a personality. Cayla uses short lines taught by the admin for greeting, searching, found and no-result moments. Neutral uses her normal words.
-* **Install as an app**: Cayla can be installed on a phone or computer, and the page shell works offline. An internet connection is still needed to answer.
-* **Training**: admins teach questions and answers, add them in bulk, and manage links behind a login.
-* **Memory**: Cayla can ask the Brainx memory site for answers, and can say whether she knows a word or name.
-* **Dictionary card**: a clean card for word meanings.
-* **Library**: a page for people to see the links, for display only. Cayla does not read the Library.
-* **Submit a link**: visitors can send a link to the waiting room for the admin to review.
+Chat history and memory facts are stored in your own browser. The server does not keep them. With each message, the browser sends your name, your memory facts, the last 20 messages and a few older messages that may matter. The server uses them for that one answer and then forgets them.
+
+
+
+**Questions Cayla can answer about you**
+
+| You ask | Where the answer comes from |
+| --- | --- |
+| `what is my name` | The name you gave |
+| `what do you remember about me` | Your memory facts |
+| `what is my dog called` | A memory fact, or something you said in the chat |
+| `what did I say about my dog` | Your earlier messages |
+| `what did we talk about` | Your recent messages |
+
+
+
+This works by matching words. A question worded very differently from what you said may be missed. Import accepts only files that Cayla exported.
 
 ## Training
 
@@ -145,7 +180,7 @@ To switch to the database:
 
 1. Download the SQL export from the Bulk page.
 2. Import it in phpMyAdmin.
-3. Set *USE_DB* to *true* in Config.php.
+3. Set *USE_DB* to *true* in config.php.
 
 ## SHOW commands
 
@@ -171,6 +206,18 @@ SHOW commands run inside the chat page and never reach the server. Send the comm
 
 
 Other commands include *show gif*, *show audio*, *show pdf*, *show link*, *show download*, *show color*, *show list*, *show markdown*, *show base64*, *show count*, *show time* and *show help*. Typing *export chat* downloads the chat history, and *clear chat* clears it.[^2]
+
+## Developer Mode
+
+Developer Mode turns plain words into one HTML file. No outside AI model is used. For example:
+
+
+```
+dev: heading Welcome, paragraph Hello there, button Click me
+```
+
+
+You can preview the page, save it and download it. Each IP address can keep one saved page for 24 hours, and there is room for 50 saved pages in total.
 
 ## API
 
@@ -210,7 +257,9 @@ The API guide also provides a small script, *CaylaAI.ask()*, with timeout, retry
 ## Privacy and storage
 
 * Chat history stays in the user's browser (IndexedDB, with localStorage as a backup).[^2]
-* Each user's theme and personality are stored under a hashed value of the IP address, not the raw address.[^2]
+* Memory facts and your photo are stored in your browser.
+* Saved colours and personality are linked to a hashed value of the IP address, not the raw address.[^2]
+* The profile page counts one follow for each IP address, also stored as a hash.
 * Cayla does not store the pages she reads live.[^2]
 
 ## Security
@@ -218,7 +267,7 @@ The API guide also provides a small script, *CaylaAI.ask()*, with timeout, retry
 * Change the default administrator password before going live.
 * Admin forms use CSRF tokens, and the session cookie is HttpOnly and SameSite.
 * Chat text is always shown as plain text, never as HTML.
-* The storage folder, Config.php and lib.php are blocked from direct web access.
+* The storage folder, config.php and lib.php are blocked from direct web access.
 
 ----
 
